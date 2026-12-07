@@ -3820,3 +3820,271 @@ button {
     grid-column: auto;
   }
 }
+
+/* ---- V2.1: practical info, single banner, save on cards, scope note, print plan ---- */
+
+.single-notice-banner {
+  margin-top: 16px;
+  border: 1px solid #d6e3f3;
+  border-radius: 12px;
+  background: #f3f8ff;
+  color: #34506f;
+  font-size: 12px;
+}
+
+.single-notice-banner summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.single-notice-banner summary::-webkit-details-marker {
+  display: none;
+}
+
+.single-notice-more {
+  margin-left: auto;
+  color: #245c9e;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.single-notice-banner ul {
+  margin: 0;
+  padding: 0 18px 12px 38px;
+  line-height: 1.55;
+}
+
+.department-scope-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 10px 0 16px;
+  color: #4b607b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.department-scope-note svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: #2e6fbe;
+}
+
+.recommendation-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.recommendation-actions .compare-toggle {
+  grid-column: auto;
+}
+
+.card-save-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid #dfe7f0;
+  border-radius: 99px;
+  color: #4b607b;
+  background: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.card-save-button.is-saved {
+  border-color: #f0b8c4;
+  color: #c2405f;
+  background: #fff3f6;
+}
+
+.practical-info-panel {
+  margin: 18px 0;
+  padding: 16px;
+  border: 1px solid #e1e8f1;
+  border-radius: 12px;
+  background: #fbfdff;
+}
+
+.practical-info-panel h2 {
+  margin-top: 0;
+}
+
+.practical-info-panel dl {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.practical-info-panel dl div {
+  display: grid;
+  gap: 2px;
+}
+
+.practical-info-panel dt {
+  color: #63758d;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.practical-info-panel dd {
+  margin: 0;
+  color: #23364f;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.practical-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 12px;
+}
+
+.practical-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #245c9e;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.practical-checked {
+  margin: 10px 0 0;
+  color: #8a99ad;
+  font-size: 11px;
+}
+
+.matches-results-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.matches-results-actions .secondary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.matches-results-actions .secondary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.print-hint {
+  margin: 6px 0 0;
+  color: #63758d;
+  font-size: 11px;
+}
+
+.print-plan {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .practical-info-panel dl div {
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  html,
+  body {
+    min-height: 0;
+    background: #fff;
+  }
+
+  body > :not(.print-plan) {
+    display: none !important;
+  }
+
+  .print-plan {
+    display: block;
+    width: 100%;
+    color: #000;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  .print-plan h1 {
+    margin: 0 0 4px;
+    font-size: 20pt;
+  }
+
+  .print-plan h2 {
+    margin: 18px 0 6px;
+    font-size: 13pt;
+    border-bottom: 1px solid #999;
+  }
+
+  .print-plan h3 {
+    margin: 12px 0 2px;
+    font-size: 11.5pt;
+  }
+
+  .print-plan-meta {
+    color: #444;
+    font-size: 10pt;
+  }
+
+  .print-plan table {
+    border-collapse: collapse;
+  }
+
+  .print-plan th,
+  .print-plan td {
+    padding: 2px 12px 2px 0;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .print-plan-partner {
+    break-inside: avoid;
+  }
+}
+
+.partner-detail-panel .practical-info-panel dl {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.partner-detail-panel .practical-info-panel dl div {
+  padding: 0 0 10px;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.recommendation-header .validation-badge {
+  width: max-content;
+  max-width: 100%;
+}
+
+.evidence-gaps summary {
+  color: #245c9e;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.evidence-gaps ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  line-height: 1.5;
+}

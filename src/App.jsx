@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { createPortal } from 'react-dom'
 import {
   ArrowLeft,
   ArrowRight,
@@ -7,6 +8,7 @@ import {
   ClipboardCopy,
   Columns3,
   Compass,
+  Download,
   GraduationCap,
   Heart,
   CircleHelp,
@@ -25,6 +27,12 @@ import { erasmusPartners, partnershipSourceUrl } from './data/erasmusPartners.js
 import { selectFeaturedPartners, summarizeCourseVerification } from './data/featuredPartners.js'
 import { getPartnerCityImage } from './data/partnerCityImages.js'
 import { getPartnerDisplayCity } from './data/partnerDisplayLocations.js'
+import {
+  auebApplicationInfo,
+  erasmusGrantSourceUrl,
+  getPracticalInfo,
+  practicalInfoCheckedAt,
+} from './data/practicalInfo.js'
 import {
   auebCourseCatalogUrl,
   getAuebCoursesForSemester,
@@ -204,6 +212,40 @@ function PartnerCard({ partner, city, isSaved, onToggleSave, onOpen, courseRecor
   )
 }
 
+function PracticalInfoPanel({ partner }) {
+  const info = getPracticalInfo(partner.erasmusCode)
+  if (!info) return null
+  return (
+    <section className="practical-info-panel" aria-labelledby={`practical-${partner.id}`}>
+      <h2 id={`practical-${partner.id}`}>Practical information</h2>
+      <dl>
+        <div>
+          <dt>Erasmus+ grant</dt>
+          <dd>
+            {info.grant ? <>€{info.grant.monthlyEur} per month ({info.grant.label}). <a href={erasmusGrantSourceUrl} target="_blank" rel="noreferrer">IKY 2026 rates</a></> : 'Not listed'}
+          </dd>
+        </div>
+        <div>
+          <dt>Cost of living</dt>
+          <dd>{info.monthlyCost ?? 'No official estimate found. Check the university links below.'}</dd>
+        </div>
+        <div><dt>Housing</dt><dd>{info.housing}</dd></div>
+        <div><dt>Deadlines</dt><dd>{info.deadlines ?? 'Not published in the sources checked. Ask the AUEB Erasmus office.'}</dd></div>
+        <div>
+          <dt>Applying at AUEB</dt>
+          <dd>{auebApplicationInfo.window} {auebApplicationInfo.eligibility} <a href={auebApplicationInfo.sourceUrl} target="_blank" rel="noreferrer">Department guide</a></dd>
+        </div>
+      </dl>
+      <div className="practical-links">
+        {info.links.map((link) => (
+          <a key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label} <ArrowRight size={13} /></a>
+        ))}
+      </div>
+      <p className="practical-checked">From official sources, checked {practicalInfoCheckedAt}. Amounts change every year, so confirm them before you apply.</p>
+    </section>
+  )
+}
+
 function PartnerDetail({
   partner,
   city,
@@ -270,6 +312,7 @@ function PartnerDetail({
             <div><dt>Spring {partner.academicYear}</dt><dd>{partner.semesterCatalogs.spring === 'verified' ? 'Catalog verified' : 'Catalog not verified'}</dd></div>
             <div><dt>Imported course listings</dt><dd>{partnerCourses.length > 0 ? `${partnerCourses.length} listing(s); review their individual status below` : 'No course or credit data loaded'}</dd></div>
           </dl>
+          <PracticalInfoPanel partner={partner} />
           <section className="detail-course-section" aria-labelledby="recommended-host-courses">
             <h2 id="recommended-host-courses">Recommended for Your AUEB Courses</h2>
             {selectedAuebCourses.length === 0 ? (
@@ -281,7 +324,12 @@ function PartnerDetail({
               <div className="approval-empty">
                 <p>No verified course matches available yet for your selected AUEB courses.</p>
                 {courseRecommendations.academicMatch?.missingEvidence?.length > 0 && (
-                  <p>Evidence gaps: {courseRecommendations.academicMatch.missingEvidence.join('; ')}</p>
+                  <details className="evidence-gaps">
+                    <summary>Why is there no verified match? ({courseRecommendations.academicMatch.missingEvidence.length} missing details)</summary>
+                    <ul>
+                      {courseRecommendations.academicMatch.missingEvidence.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                  </details>
                 )}
               </div>
             ) : (
@@ -369,7 +417,13 @@ function App() {
   const [selectedCountry, setSelectedCountry] = useState('All places')
   const [selectedPartnerSemester, setSelectedPartnerSemester] = useState('all')
   const [search, setSearch] = useState('')
-  const [savedIds, setSavedIds] = useState([])
+  const [storedSavedIds] = useState(() => readStoredArray('erasmusmatch-saved-partners', (value) => {
+    if (!Array.isArray(value) || !value.every((id) => typeof id === 'string')) {
+      throw new Error('Saved places must be a list of ids.')
+    }
+    return value
+  }))
+  const [savedIds, setSavedIds] = useState(storedSavedIds.value)
   const [selectedPartner, setSelectedPartner] = useState(null)
   const [profile, setProfile] = useState(() => ({
     ...storedProfile.value,
@@ -505,6 +559,14 @@ function App() {
     })
   }, [activeTab, search, savedIds, selectedCountry, selectedPartnerSemester])
 
+  useEffect(() => {
+    try {
+      localStorage.setItem('erasmusmatch-saved-partners', JSON.stringify(savedIds))
+    } catch {
+      // Saving favourites is a convenience; the list still works for this visit.
+    }
+  }, [savedIds])
+
   function toggleSaved(id) {
     setSavedIds((current) =>
       current.includes(id) ? current.filter((savedId) => savedId !== id) : [...current, id],
@@ -588,6 +650,8 @@ function App() {
             persistenceError={storageError}
             academicInterestRatings={academicInterestRatings}
             setAcademicInterestRatings={setAcademicInterestRatings}
+            savedIds={savedIds}
+            onToggleSave={toggleSaved}
           />
         ) : activeTab === 'profile' ? (
           <ProfileScreen
@@ -623,6 +687,7 @@ function App() {
                 <div><strong>Prepare your Learning Agreement</strong><p>Draft an email to your Erasmus coordinator from Matches.</p></div>
               </li>
             </ol>
+            <p className="department-scope-note explore-scope-note"><GraduationCap size={16} /> <span>Made for AUEB <strong>Marketing &amp; Communication</strong> students. Erasmus applications usually open after 20 February and run until early March.</span></p>
 
             <div className="search-wrap">
               <Search size={20} />
@@ -779,6 +844,7 @@ function ProfileScreen({ profile, setProfile, onSaveProfile, persistenceError })
       <span className="eyebrow">YOUR ERASMUS JOURNEY</span>
       <h1>Set up your study profile.</h1>
       <p className="profile-intro">A few details help rank confirmed AUEB partner options. Choose courses from the official Marketing &amp; Communication catalog below; selection is saved in this browser.</p>
+      <p className="department-scope-note"><GraduationCap size={16} /> <span>ErasmusMatch currently covers the <strong>Department of Marketing &amp; Communication</strong> only. Course lists and partner universities for other AUEB departments are not included yet.</span></p>
 
       <div className="profile-editor-card">
         <div className="profile-section-heading">
@@ -984,10 +1050,6 @@ function ProfileScreen({ profile, setProfile, onSaveProfile, persistenceError })
         ) : <p className="profile-empty-hint">Pick a language and press <strong>Add language</strong>. If you save without adding one, the language shown above is saved.</p>}
       </div>
 
-      <div className="sample-notice profile-data-notice">
-        <CircleHelp size={17} />
-        <span><strong>Academic data is not verified.</strong> Course ECTS, host offerings, semester availability, teaching language and course equivalencies remain unknown until confirmed by AUEB and the host university.</span>
-      </div>
       {saveNotice && (
         <p className={saveNotice === 'Profile saved successfully!' ? 'profile-save-success' : 'form-error'} role={saveNotice === 'Profile saved successfully!' ? 'status' : 'alert'}>
           {saveNotice}
@@ -1560,6 +1622,62 @@ function RecommendationMatchBar({
   )
 }
 
+function PrintablePlan({ profile, selectedCourses, recommendations, compareIds }) {
+  const shortlist = compareIds.length > 0
+    ? recommendations.filter(({ partner }) => compareIds.includes(partner.id))
+    : recommendations
+  return createPortal(
+    <section className="print-plan" aria-hidden="true">
+      <h1>My Erasmus course plan</h1>
+      <p className="print-plan-meta">
+        ErasmusMatch AUEB · {new Date().toLocaleDateString('en-GB')} · Draft for discussion with the Erasmus coordinator, not an approved Learning Agreement.
+      </p>
+      <h2>Student</h2>
+      <table>
+        <tbody>
+          <tr><th>Name</th><td>{profile.name || '—'}</td></tr>
+          <tr><th>Email</th><td>{profile.email || '—'}</td></tr>
+          <tr><th>Student number</th><td>{profile.studentNumber || '—'}</td></tr>
+          <tr><th>Department</th><td>{profile.department || '—'}</td></tr>
+          <tr><th>Planned semester</th><td>{profile.semester === 'spring' ? 'Spring' : 'Winter'} 2026–2027</td></tr>
+          <tr><th>Languages</th><td>{profile.languages.map((item) => `${item.language} (${item.level})`).join(', ') || '—'}</td></tr>
+        </tbody>
+      </table>
+      <h2>AUEB courses I want to take abroad ({selectedCourses.length})</h2>
+      <ol>
+        {selectedCourses.map((course) => (
+          <li key={course.id}>{course.title} · semester {course.semester} · {course.ects} ECTS</li>
+        ))}
+      </ol>
+      <h2>{compareIds.length > 0 ? 'My shortlisted universities' : 'Partner universities, best fit first'}</h2>
+      {shortlist.map(({ partner, potentialMatchCoverage, academicMatch }) => {
+        const pairs = academicMatch.potentialPairs.filter((pair) => pair.status === 'unverified_potential' || pair.status === 'evidence_supported_potential')
+        const grant = getPracticalInfo(partner.erasmusCode)?.grant
+        return (
+          <div className="print-plan-partner" key={partner.id}>
+            <h3>{partner.featuredDisplayName} · {getPartnerDisplayCity(partner.erasmusCode) ?? ''}, {partner.country}</h3>
+            <p>
+              Erasmus code {partner.erasmusCode}
+              {potentialMatchCoverage.score !== null && ` · ${potentialMatchCoverage.matchedCourseCount} of ${potentialMatchCoverage.selectedCourseCount} courses have a possible match`}
+              {grant && ` · Erasmus+ grant €${grant.monthlyEur}/month`}
+            </p>
+            {pairs.length > 0 ? (
+              <ul>
+                {pairs.map((pair) => (
+                  <li key={`${pair.auebCourseId}:${pair.hostCourseId}`}>
+                    {pair.auebTitle} → {pair.hostTitle} ({pair.hostEcts ?? '?'} ECTS) · to be confirmed
+                  </li>
+                ))}
+              </ul>
+            ) : <p>No possible course matches found yet.</p>}
+          </div>
+        )
+      })}
+    </section>,
+    document.body,
+  )
+}
+
 function ComparisonTable({ recommendations, onRemove, onOpenPartner }) {
   const rows = [
     ['Location', ({ partner }) => `${getPartnerDisplayCity(partner.erasmusCode) ?? 'Not listed'}, ${partner.country}`],
@@ -1571,6 +1689,11 @@ function ComparisonTable({ recommendations, onRemove, onOpenPartner }) {
     ['Verified academic match', ({ academicMatch }) => academicMatch.score === null ? 'Not yet scoreable' : `${academicMatch.score}%`],
     ['Interest alignment', ({ academicInterestAlignment }) =>
       academicInterestAlignment.score === null ? 'Not enough data' : `${academicInterestAlignment.score}%`],
+    ['Erasmus+ grant per month', ({ partner }) => {
+      const grant = getPracticalInfo(partner.erasmusCode)?.grant
+      return grant ? `€${grant.monthlyEur}` : 'Not listed'
+    }],
+    ['Cost of living', ({ partner }) => getPracticalInfo(partner.erasmusCode)?.monthlyCost ?? 'No official estimate'],
     ['Study cycle', ({ partner }) => String(partner.studyCycle ?? 'Not listed')],
     ['Erasmus code', ({ partner }) => partner.erasmusCode ?? 'Not listed'],
   ]
@@ -1619,6 +1742,8 @@ function MatchesScreen({
   persistenceError,
   academicInterestRatings,
   setAcademicInterestRatings,
+  savedIds,
+  onToggleSave,
 }) {
   const [resultsRequested, setResultsRequested] = useState(false)
   const [compareIds, setCompareIds] = useState([])
@@ -1689,10 +1814,20 @@ function MatchesScreen({
         <p>Compare your selected AUEB courses with available host-university courses using verified academic evidence.</p>
       </div>
 
-      <div className="academic-disclaimer matches-status-notice">
-        <Sparkles size={16} />
-        <span><strong>Evidence-gated academic matching.</strong> A course fit requires verified course-topic and course-content evidence. Missing evidence is shown as unknown, never as a score.</span>
-      </div>
+      <details className="single-notice-banner">
+        <summary>
+          <CircleHelp size={16} />
+          <span><strong>These are suggestions, not approvals.</strong> Your Erasmus coordinator makes the final decision on every course.</span>
+          <span className="single-notice-more">What this means</span>
+        </summary>
+        <ul>
+          <li>A course is only scored as a match when both universities publish enough detail about its topics and content. If that detail is missing, you see “Not yet scoreable” instead of a guess.</li>
+          <li>“Possible matches” share a topic with your AUEB course but have not been checked by anyone yet.</li>
+          <li>Only credits from verified host catalogs are counted. ECTS values can differ between universities.</li>
+          <li>A confirmed partnership does not guarantee your place, course access or eligibility.</li>
+          <li>Interest ratings only change the order when verified subject data exists, and count for at most 20%.</li>
+        </ul>
+      </details>
 
       {selectedCourses.length === 0 && (
         <div className="start-here-callout" role="status">
@@ -1710,7 +1845,6 @@ function MatchesScreen({
           <div><span className="planner-step">01</span><div><h2>Your profile</h2><p>{selectedCourses.length} selected AUEB course(s) · {profile.languages.length} self-reported language(s) · {profile.semester} semester</p></div></div>
           <button type="button" className="secondary-button" onClick={onEditProfile}>Edit profile</button>
         </div>
-        <p className="rules-caption"><CircleHelp size={15} /> Selected courses come from the official AUEB catalog. Course details and equivalencies remain unverified until confirmed.</p>
       </div>
 
       {persistenceError && <p className="form-error" role="alert">{persistenceError}</p>}
@@ -1744,11 +1878,10 @@ function MatchesScreen({
             </label>
           ))}
         </div>
-        <p className="rules-caption"><CircleHelp size={15} /> Interest ratings are not course eligibility or approval. No interest score is shown unless host-course subjects and categories are verified.</p>
       </section>
       <CourseDataManager partners={partners} courses={visibleCourseRecords} onImport={onImportCourses} />
       <div className="planner-panel find-matches-panel">
-        <p>Course evidence remains primary. If verified host subject data is available, preferences contribute at most 20% to a recommendation.</p>
+        <p>Ready? See how each partner university fits the courses you chose.</p>
         <button type="button" className="primary-button" onClick={() => setResultsRequested(true)}>
           Find My Erasmus Matches
         </button>
@@ -1757,8 +1890,26 @@ function MatchesScreen({
       {resultsRequested && <>
       <div className="matches-results-heading">
         <div><span className="eyebrow">CONFIRMED PARTNERSHIPS · 2026–2027</span><h2>Ranked destination candidates</h2></div>
-        <span className="selected-count">{recommendations.length} featured partnerships</span>
+        <div className="matches-results-actions">
+          <span className="selected-count">{recommendations.length} featured partnerships</span>
+          <button
+            type="button"
+            className="secondary-button"
+            onClick={() => window.print()}
+            disabled={selectedCourses.length === 0}
+            title={selectedCourses.length === 0 ? 'Choose courses in your Profile first' : 'Save your plan as a PDF'}
+          >
+            <Download size={15} /> Download plan (PDF)
+          </button>
+        </div>
       </div>
+      <p className="print-hint">In the print window, choose <strong>Save as PDF</strong>. If you tick Compare on some universities, only those are included.</p>
+      <PrintablePlan
+        profile={profile}
+        selectedCourses={selectedCourses}
+        recommendations={recommendations}
+        compareIds={compareIds}
+      />
 
       {ects && selectedCourses.length > 0 && (
         <>
@@ -1778,9 +1929,6 @@ function MatchesScreen({
         </>
       )}
 
-      <div className="academic-disclaimer">
-        <CircleHelp size={16} /><span><strong>Academic confirmation required.</strong> Imported course listings can provide course-level evidence, but catalog completeness, course access, recognition and student eligibility remain separate checks. Unknown or unverified credits are not counted.</span>
-      </div>
 
       <p className="compare-hint"><Columns3 size={15} /> Tick <strong>Compare</strong> on up to 3 universities to see them side by side.</p>
       {comparedRecommendations.length >= 2 && (
@@ -1814,6 +1962,16 @@ function MatchesScreen({
                       : courseSummary.label}
                   </span>
                 </div>
+                <div className="recommendation-actions">
+                <button
+                  type="button"
+                  className={`card-save-button${savedIds.includes(`partner:${partner.id}`) ? ' is-saved' : ''}`}
+                  onClick={() => onToggleSave(`partner:${partner.id}`)}
+                  aria-pressed={savedIds.includes(`partner:${partner.id}`)}
+                >
+                  <Heart size={15} fill={savedIds.includes(`partner:${partner.id}`) ? 'currentColor' : 'none'} />
+                  {savedIds.includes(`partner:${partner.id}`) ? 'Saved' : 'Save'}
+                </button>
                 <label className="compare-toggle">
                   <input
                     type="checkbox"
@@ -1823,6 +1981,7 @@ function MatchesScreen({
                   />
                   Compare
                 </label>
+                </div>
                 <span className={`validation-badge ${recommendation.academicMatch.status === 'supported' ? 'potential_match' : recommendation.academicMatch.status === 'no_verified_fit' ? 'not_met' : 'cannot_confirm'}`}>
                   {recommendation.academicMatch.status === 'supported'
                     ? 'Potential course fit · pending academic approval'
@@ -1837,7 +1996,7 @@ function MatchesScreen({
                   : `${potentialMatchCoverage.matchedCourseCount} of your ${potentialMatchCoverage.selectedCourseCount} courses ${potentialMatchCoverage.matchedCourseCount === 1 ? 'has' : 'have'} a possible match here`}
               </p>
               <p className="recommendation-explanation">
-                Confirmed partnership · Erasmus code {partner.erasmusCode} · study cycle {partner.studyCycle}. This confirms the partnership record only, not student eligibility or course access.
+                Erasmus code {partner.erasmusCode} · study cycle {partner.studyCycle}.
                 {' '}{cityImage
                   ? <>City image: {cityImage.creator} · {cityImage.license} (<a href={cityImage.source} target="_blank" rel="noreferrer">source</a>).</>
                   : 'Illustrative placeholder · not a university photo.'}
@@ -1952,7 +2111,6 @@ function MatchesScreen({
           )
         })}
       </div>
-      <p className="matches-footnote">Academic Match is based only on course evidence. Proposed equivalencies remain pending coordinator approval and do not imply student eligibility.</p>
       <ApprovalPanel
         partners={partners}
         profile={profile}
