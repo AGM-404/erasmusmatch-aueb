@@ -1,5 +1,10 @@
 # ErasmusMatch AUEB
 
+### 👉 [Open the live app](https://erasmusmatch-aueb.vercel.app)
+
+No download or installation needed: just click the link above.
+**Tip:** start in **Profile** and add your AUEB courses first, then check **Matches** and **Explore**.
+
 **A personalized Erasmus course planning and recommendation prototype for students of the Athens University of Economics and Business (AUEB).**
 
 ErasmusMatch AUEB is a React + Vite web application designed primarily for students of the Department of Marketing & Communication. It helps students explore Erasmus partner universities, select their AUEB courses, discover potentially relevant host-university courses, compare academic matching evidence, and prepare provisional Learning Agreement proposals.
