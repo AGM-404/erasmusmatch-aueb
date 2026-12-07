@@ -348,7 +348,7 @@ The featured-partner configuration is maintained in:
 
 ### Host-university course data
 
-The bundled host-course dataset contains **139 records** across four featured universities:
+The bundled host-course dataset contains **210 records** across all six featured universities:
 
 | University | Imported host courses | Current-verified listings |
 |---|---:|---:|
@@ -356,11 +356,14 @@ The bundled host-course dataset contains **139 records** across four featured un
 | Comenius University in Bratislava | 51 | 15 |
 | Matej Bel University | 51 | 0 |
 | Sofia University | 4 | 0 |
-| WU Vienna | Not yet imported | — |
-| University of Latvia | Not yet imported | — |
-| **Total** | **139** | **43** |
+| WU Vienna | 15 (winter) | 0 |
+| University of Latvia | 56 (28 courses × 2 semesters) | 0 |
+| **Total** | **210** | **43** |
 
-The remaining 96 records are not marked current-verified.
+The remaining 167 records are not marked current-verified.
+
+- **WU Vienna:** 15 bachelor courses seen in the WU incoming exchange catalog (from the research file `ErasmusMatch_Copilot_Data/data/courses/wu_winter_course_candidates.csv`). ECTS and syllabi are not yet verified.
+- **University of Latvia:** 28 bachelor courses with ECTS listed for incoming exchange students by the [BA School of Business and Finance of the University of Latvia](https://ftbs.lu.lv/en/studies/studies-and-internships-abroad-erasmus/incoming-students). The page does not state the semester or teaching language, so each course is listed for both semesters, and the course codes (`LU-BA-…`) are placeholders. Students cannot mix the page's Option 1 and Option 2 courses.
 
 The `current_verified` label refers to the application's host-course record verification requirements. It does **not** mean that AUEB has approved the course as equivalent to an AUEB course.
 
@@ -443,7 +446,7 @@ Users should avoid entering sensitive personal information when demonstrating th
 ErasmusMatch is a working recommendation prototype with the following limitations:
 
 - Host-course catalog coverage is incomplete across the featured universities.
-- WU Vienna and the University of Latvia do not yet have imported host-course catalogs in the bundled application data, so they show no possible matches.
+- WU Vienna and University of Latvia course lists are partial, unverified prototypes (see section 5); WU Vienna has winter-semester courses only.
 - AUEB course descriptions exist only in Greek, so possible matches across languages rely on course titles. 18 of the 94 English titles are translations rather than official names.
 - In the Greek interface, the detailed technical evidence lists (inside "Why this university?") remain in English.
 - Living-cost figures for Bratislava, Banská Bystrica and Sofia come partly from sources other than the host university, as labelled in the app.

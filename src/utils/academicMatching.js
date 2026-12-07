@@ -93,6 +93,9 @@ const broadTopics = new Set([
   'relations',
   'economic',
   'financial',
+  'behaviour',
+  'resource',
+  'resources',
 ])
 
 function searchableTerms(value) {

@@ -117,7 +117,7 @@ test('Ghent course verification reflects official 2026-2027 source coverage', ()
   const records = validateCourseRecords(featuredCourseCandidates)
   const ghent = records.filter((course) => course.erasmusCode === 'B GENT 01')
 
-  assert.equal(records.length, 139)
+  assert.equal(records.length, 210)
   assert.equal(ghent.length, 33)
   assert.equal(ghent.filter((course) => course.verificationStatus === 'current_verified').length, 28)
   assert.equal(ghent.filter((course) => course.description).length, 28)
@@ -142,7 +142,7 @@ test('Comenius verification distinguishes current sheets from stale or conflicti
   const records = validateCourseRecords(featuredCourseCandidates)
   const comenius = records.filter((course) => course.erasmusCode === 'SK BRATISL 02')
 
-  assert.equal(records.length, 139)
+  assert.equal(records.length, 210)
   assert.equal(comenius.length, 51)
   assert.equal(comenius.filter((course) => course.verificationStatus === 'current_verified').length, 15)
   assert.equal(comenius.filter((course) => course.verificationStatus === 'unverified_candidate').length, 36)
@@ -163,4 +163,14 @@ test('Comenius verification distinguishes current sheets from stale or conflicti
   const parallelCourseCode = comenius.find((course) => course.title === 'Project management - Foundation FR')
   assert.equal(parallelCourseCode.verificationStatus, 'unverified_candidate')
   assert.match(parallelCourseCode.courseCode, /ENTRY-2/)
+})
+
+test('WU Vienna and University of Latvia listings are loaded as unverified candidates', () => {
+  const records = validateCourseRecords(featuredCourseCandidates)
+  const wu = records.filter((course) => course.erasmusCode === 'A WIEN 05')
+  const latvia = records.filter((course) => course.erasmusCode === 'LV RIGA 01')
+  assert.equal(wu.length, 15)
+  assert.equal(latvia.length, 56)
+  assert.ok([...wu, ...latvia].every((course) => course.verificationStatus === 'unverified_candidate'))
+  assert.ok(latvia.every((course) => course.ects > 0 && course.language === null))
 })
