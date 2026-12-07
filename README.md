@@ -11,7 +11,31 @@ ErasmusMatch AUEB is a React + Vite web application designed primarily for stude
 
 The application includes a **personalized course suggestion system** that updates its recommendations according to the student's selected AUEB courses.
 
+The interface is available in **Greek and English** (ΕΛ / EN switch at the top right).
+
 **Important:** ErasmusMatch is an academic planning and decision-support prototype. Suggested course matches are not officially approved equivalencies. Final course recognition, Erasmus eligibility, and Learning Agreement approval remain the responsibility of the relevant university coordinators.
+
+---
+
+## What's new in V2
+
+Version 2 implements the peer feedback received on V1:
+
+| Feedback | What changed |
+|---|---|
+| Ranking made no sense (0% ranked above 50%) | Universities are ranked by verified Academic Match when it exists, otherwise by Potential Match Coverage, then alphabetically. A 0% score no longer outranks real matches. |
+| Users did not know where to start | A 3-step guide on the home page (choose courses → see matches → Learning Agreement) and a "Start here" prompt on Matches when no courses are selected. |
+| No clear answer per university | Each university card shows "X of your Y courses have a possible match here" and lists which courses match. |
+| Compare universities side by side | Tick **Compare** on up to 3 universities to see them in one table, including grant and living costs. |
+| Practical information (cost of living, housing, grants, deadlines) | Each university page has a **Practical information** section: Erasmus+ grant (IKY 2026 rates), a monthly cost breakdown (rent, food, transport…), housing, deadlines and the AUEB application window, all with links to official sources. Missing figures are shown as missing, never estimated. |
+| Too many disclaimers | One "These are suggestions, not approvals" banner with expandable details replaces six repeated notices. |
+| Mixed Greek and English | Full **Greek / English switch**. AUEB courses show their official Greek title in Greek and their official English title in English. |
+| Profile form problems | Errors appear next to the field; the language shown in the picker is saved even without pressing "Add language". |
+| "18 confirmed / 30 ECTS" was confusing | Shown only after courses are selected, and it names the university it refers to. |
+| Save favourites | Saved universities persist in the browser and can be saved directly from Matches. |
+| Export the plan | **Download plan (PDF)** creates a one-page plan to discuss with the Erasmus coordinator. |
+| Semester tabs scrolled sideways | Tabs wrap onto a second row. |
+| Other departments | The app states clearly that it currently covers the Department of Marketing & Communication only. |
 
 ---
 
@@ -32,7 +56,13 @@ The first four universities are core featured destinations. WU Vienna and the Un
 
 The source dataset preserves 46 individual AUEB partnership records, including separate partnership records and study cycles where applicable.
 
-Each university page provides available partnership information, course listings, source references, and academic verification notices.
+Each university page provides available partnership information, course listings, source references, academic verification notices and a **Practical information** section:
+
+- **Erasmus+ grant** per month, from the [IKY 2026 rates](https://www.iky.gr/wp-content/uploads/2026/03/RATES-HED-2026.pdf) for study mobility from Greece (€580 Austria/Belgium, €530 Slovakia/Latvia, €480 Bulgaria).
+- **Monthly living costs**, broken down into rent, food, transport, utilities and other items, from each university's official page (or, where the university publishes none, a clearly labelled source for the same city or country).
+- **Housing** options and warnings, **deadlines** for nomination, application and housing, and the AUEB application window.
+
+The home page starts with a 3-step guide (choose courses → see matches → prepare the Learning Agreement). Saved universities are kept in the browser.
 
 ### AUEB student profile and course selection
 
@@ -60,7 +90,7 @@ The system uses the student's saved AUEB course selections and the available hos
 For each university, the application distinguishes between:
 
 - **Recommended for Your AUEB Courses:** Courses meeting the application's stricter academic evidence requirements, where sufficient information is available.
-- **Potential Matches — Verification Needed:** Preliminary candidates that may be academically relevant but lack sufficient evidence for a verified recommendation.
+- **Possible matches — to be confirmed:** Preliminary candidates that may be academically relevant but lack sufficient evidence for a verified recommendation.
 - **Browse All Host Courses:** The complete imported host-course listings, displayed separately from personalized suggestions.
 
 Recommendations respond to changes in the student's selected AUEB courses.
@@ -68,6 +98,15 @@ Recommendations respond to changes in the student's selected AUEB courses.
 The system considers available course titles, descriptions, syllabus information, learning outcomes, ECTS, semester, teaching language, eligibility, and verification status according to its matching rules.
 
 Topical similarity alone is insufficient to establish an approved academic equivalency.
+
+**How possible matches are found.** AUEB publishes its course descriptions in Greek, while host universities publish theirs in English, so the two descriptions cannot be compared word by word. Each AUEB course therefore also carries its English title: 76 titles come from the [official English curriculum page](https://www.dept.aueb.gr/en/node/5715) (matched by course code) and 18 are translations, marked as such in the data (`titleEnSource`). A possible match then needs:
+
+- when the descriptions are in **different languages**: a specific topic shared by both course titles (for example *logistics*, *accounting*, *programming*). Broad words such as *management*, *marketing*, *research* or *policy* do not count on their own, and stray English words inside Greek descriptions are ignored;
+- when the descriptions are in the **same language**: a shared title topic backed by the course content, or at least two specific topics in common in the content.
+
+Every possible match stays marked "to be confirmed".
+
+**Ranking.** Universities are ordered by verified Academic Match (or the weighted recommendation) when it is above 0, then by Potential Match Coverage, then alphabetically.
 
 ### University comparison indicators
 
@@ -105,12 +144,9 @@ A score is shown only when sufficient supporting evidence is available. Otherwis
 
 ### Example recommendation
 
-A student selecting **Introduction to Informatics (5231)** at AUEB may see the following preliminary candidates at Comenius University:
+A student selecting **Introduction to Information Technology (5231)** at AUEB sees **Computer Science (EN)** at Comenius University as a possible match, because both titles are about computing. A student selecting **Distribution Channels & Logistics (5648)** sees **Logistics and Supply Chain Management** at Ghent University.
 
-- Computer Science (EN)
-- Data Management
-
-Both are presented as potential course candidates requiring further verification.
+Both are presented as possible matches requiring further verification.
 
 The application distinguishes the host university's ECTS from any proposed AUEB recognition ECTS. Proposed recognition is not automatically verified or approved.
 
@@ -233,7 +269,7 @@ http://localhost:5173/
 
 A different port may be used if that port is already occupied.
 
-**Note:** The GitHub repository is private. Cloning requires an authorized GitHub account with repository access.
+You do not need to install anything to try the app: it is deployed on Vercel at [erasmusmatch-aueb.vercel.app](https://erasmusmatch-aueb.vercel.app), and every push to `main` updates it automatically.
 
 ### Windows PowerShell
 
@@ -270,15 +306,15 @@ npm run build
 
 ### Latest local validation
 
-**Validation date: 5 November 2026**
+**Validation date: 7 December 2026**
 
-- 73 automated tests passed.
+- 88 automated tests passed.
 - ESLint passed.
 - Vite production build completed successfully.
 
 The build reports an existing non-blocking warning about JavaScript chunk size.
 
-The automated tests cover functionality including course selection, personalized recommendations, preliminary match coverage, academic matching safeguards, featured partners, ECTS validation, course data handling, and provisional Learning Agreement planning.
+The automated tests cover functionality including course selection, personalized recommendations, ranking, preliminary match coverage, cross-language title matching, academic matching safeguards, featured partners, practical information data, translations (every text shown by the app must have a Greek version with the same placeholders), ECTS validation, profile validation, course data handling, and provisional Learning Agreement planning.
 
 Passing these tests confirms that the tested application behavior works as expected. It does not constitute official academic verification of course equivalencies.
 
@@ -294,7 +330,7 @@ The primary bundled course dataset is:
 
 `src/data/auebCourseCatalog.json`
 
-The application preserves available official course identifiers, semester information, categories, descriptions, learning outcomes, source references, and explicit availability notices.
+The application preserves available official course identifiers, semester information, categories, descriptions, learning outcomes, source references, and explicit availability notices. Each course also has an English title (`titleEn`) with its source (`titleEnSource`: `official` or `translation`).
 
 Missing academic information remains unverified.
 
@@ -361,6 +397,7 @@ erasmusmatch-aueb/
 │   ├── assets/
 │   ├── data/
 │   │   ├── auebCourseCatalog.json
+│   │   ├── practicalInfo.js          (grant, living costs, housing, deadlines)
 │   │   ├── academicRules.js
 │   │   ├── courseData.js
 │   │   ├── featuredCourseCandidates.json
@@ -371,6 +408,9 @@ erasmusmatch-aueb/
 │   │   ├── ectsValidator.js
 │   │   ├── auebCourseCatalog.js
 │   │   └── approvalRequest.js
+│   ├── i18n/
+│   │   ├── index.js                  (language switch and helpers)
+│   │   └── el.js                     (Greek translations)
 │   ├── App.jsx
 │   └── App.css
 ├── tests/
@@ -388,7 +428,7 @@ This structure highlights the main application components and academic datasets 
 
 ## 7. Data storage and privacy
 
-Student course selections and certain planning records are stored in the browser's local storage.
+Student course selections, profile details, saved universities, the chosen language and certain planning records are stored in the browser's local storage.
 
 Other Profile information may remain within the current browser session.
 
@@ -403,7 +443,10 @@ Users should avoid entering sensitive personal information when demonstrating th
 ErasmusMatch is a working recommendation prototype with the following limitations:
 
 - Host-course catalog coverage is incomplete across the featured universities.
-- WU Vienna and the University of Latvia do not yet have imported host-course catalogs in the bundled application data.
+- WU Vienna and the University of Latvia do not yet have imported host-course catalogs in the bundled application data, so they show no possible matches.
+- AUEB course descriptions exist only in Greek, so possible matches across languages rely on course titles. 18 of the 94 English titles are translations rather than official names.
+- In the Greek interface, the detailed technical evidence lists (inside "Why this university?") remain in English.
+- Living-cost figures for Bratislava, Banská Bystrica and Sofia come partly from sources other than the host university, as labelled in the app.
 - Some host-course records lack current syllabi, descriptions, learning outcomes, or verified teaching-language information.
 - Preliminary suggestions may be available even when strict Academic Match scoring is not possible.
 - Potential Match Coverage measures discovery coverage, not academic equivalency confidence.

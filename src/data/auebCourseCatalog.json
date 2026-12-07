@@ -20,7 +20,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Foreign Language I",
+    "titleEnSource": "translation"
   },
   {
     "id": "aueb:εισαγωγή-στη-διοίκηση-επιχειρήσεων",
@@ -43,7 +45,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Introduction to Management",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:εισαγωγή-στην-οικονομική-ανάλυση-ι",
@@ -66,7 +70,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Introduction to Economic Analysis I",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:εισαγωγή-στην-πληροφορική",
@@ -89,7 +95,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Introduction to Information Technology",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:εισαγωγή-στο-μάρκετινγκ",
@@ -112,7 +120,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Introduction to Marketing",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:ψυχολογία",
@@ -135,7 +145,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Psychology",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:ξένη-γλώσσα-ii",
@@ -158,7 +170,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Foreign Language II",
+    "titleEnSource": "translation"
   },
   {
     "id": "aueb:εισαγωγή-στην-επικοινωνία",
@@ -181,7 +195,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Introduction to Business Communication",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:εισαγωγή-στην-οικονομική-ανάλυση-ιι",
@@ -204,7 +220,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Introduction to Economic Analysis II",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:ποσοτικές-μέθοδοι-ι",
@@ -227,7 +245,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Quantitative Methods I",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:συμπεριφορά-καταναλωτή",
@@ -250,7 +270,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Consumer Behaviour",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:ψηφιακή-επικοινωνία",
@@ -273,7 +295,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Electronic Communication",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:ξένη-γλώσσα-iii",
@@ -296,7 +320,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Foreign Language III",
+    "titleEnSource": "translation"
   },
   {
     "id": "aueb:διαφήμιση-και-επικοινωνία",
@@ -319,7 +345,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Advertising",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:έρευνα-μάρκετινγκ",
@@ -342,7 +370,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Market Research",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:λήψη-επιχειρηματικών-αποφάσεων",
@@ -365,7 +395,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Managerial Decision Making",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:λογιστική-ι",
@@ -388,7 +420,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Accounting I",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:ποσοτικές-μέθοδοι-ιi",
@@ -411,7 +445,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Quantitative Methods II",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:ξένη-γλώσσα-iv",
@@ -434,7 +470,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Foreign Language IV",
+    "titleEnSource": "translation"
   },
   {
     "id": "aueb:διοίκηση-ανθρώπινου-δυναμικού",
@@ -457,7 +495,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Human Resources Management",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:διοίκηση-πωλήσεων",
@@ -480,7 +520,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Sales Management",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:λογιστική-ιι",
@@ -503,7 +545,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Accounting II",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:οργανωσιακή-συμπεριφορά",
@@ -526,7 +570,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Organizational Behaviour",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:χρηματοδοτική-διοίκηση-ι-χρηματοδοτική-διοίκηση",
@@ -549,7 +595,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Financial Management I",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:ξένη-γλώσσα-v",
@@ -572,7 +620,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Foreign Language V",
+    "titleEnSource": "translation"
   },
   {
     "id": "aueb:εταιρική-επικοινωνιακή-στρατηγική",
@@ -595,7 +645,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Corporate Communication Strategy",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:εταιρική-ηθική-και-υπευθυνότητα",
@@ -618,7 +670,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Corporate Ethics and Responsibility",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:μάρκετινγκ-υπηρεσιών",
@@ -641,7 +695,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Marketing of Services",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:οικονομική-των-επιχειρήσεων",
@@ -664,7 +720,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Business Economics",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:πληροφοριακά-συστήματα-διοίκησης",
@@ -687,7 +745,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Management Information Systems",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:δίκτυα-διανομής-και-logistics",
@@ -710,7 +770,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Distribution Channels & Logistics",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:επιχειρησιακή-στρατηγική-στρατηγικό-μάρκετινγκ",
@@ -733,7 +795,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Business Strategy and Strategic Management",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:πολιτική-προϊόντος",
@@ -756,7 +820,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Product Policy",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:τιμολογιακή-στρατηγική",
@@ -779,7 +845,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Pricing Strategy",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:ψηφιακό-μάρκετινγκ",
@@ -802,7 +870,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Digital Marketing",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:διεθνές-μάρκετινγκ",
@@ -825,7 +895,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "International Marketing",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:διοίκηση-καινοτομίας",
@@ -848,7 +920,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Innovation Management",
+    "titleEnSource": "translation"
   },
   {
     "id": "aueb:διοίκηση-αλλαγών-στην-ψηφιακή-εποχή",
@@ -871,7 +945,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Change and Quality Management",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:συμβουλευτική-των-επιχειρήσεων",
@@ -894,7 +970,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Management Consulting",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:αναλυτική-διαδικτύου",
@@ -917,7 +995,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Web Analytics",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:αναλυτική-μάρκετινγκ",
@@ -940,7 +1020,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Marketing Analytics",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:αναλυτική-διαδικτύου-0",
@@ -963,7 +1045,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Web Analytics",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:σχεδιασμός-και-ανάπτυξη-διαδικτυακών-εφαρμογών",
@@ -986,7 +1070,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Design and Development of Internet Applications",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:ανάλυση-κοινωνικών-δικτύων-δεν-προσφερεται-2026-2027",
@@ -1009,7 +1095,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": false,
-    "selected": false
+    "selected": false,
+    "titleEn": "Social Network Analysis",
+    "titleEnSource": "translation"
   },
   {
     "id": "aueb:ανάπτυξη-και-σχεδίαση-κινητών-εφαρμογών-δεν-προσφερεται-2026-2027",
@@ -1032,7 +1120,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": false,
-    "selected": false
+    "selected": false,
+    "titleEn": "Mobile Application Design and Development",
+    "titleEnSource": "translation"
   },
   {
     "id": "aueb:αρχές-κοινωνιολογίας-δεν-προσφερεται-2026-2027",
@@ -1055,7 +1145,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": false,
-    "selected": false
+    "selected": false,
+    "titleEn": "Principles of Sociology",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:βάσεις-δεδομένων",
@@ -1078,7 +1170,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Database Management Systems",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:βιομηχανικό-β2β-μάρκετινγκ",
@@ -1101,7 +1195,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Business to Business (B2B) Marketing",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:γενικά-μαθηματικά-για-τη-διοίκηση-επιχειρήσεων-δεν-προσφερεται-2026-2027",
@@ -1124,7 +1220,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": false,
-    "selected": false
+    "selected": false,
+    "titleEn": "General Mathematics for Business Administration",
+    "titleEnSource": "translation"
   },
   {
     "id": "aueb:δημόσια-οικονομική-ι",
@@ -1147,7 +1245,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Public Finance I",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:δημόσιες-σχέσεις-και-διαχείριση-κινδύνων",
@@ -1170,7 +1270,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Public Relations & Crisis Management",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:διαπολιτισμική-επικοινωνία-και-διοίκηση-επιχειρήσεων",
@@ -1193,7 +1295,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Cross Cultural Communication and Management",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:διοίκηση-διεθνών-επιχειρήσεων",
@@ -1216,7 +1320,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "International Business Management",
+    "titleEnSource": "translation"
   },
   {
     "id": "aueb:διοίκηση-έργων-και-προγραμμάτων",
@@ -1239,7 +1345,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Project Management",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:εισαγωγή-στον-προγραμματισμό-με-r",
@@ -1262,7 +1370,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Introduction to Programming Using R",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:εισαγωγή-στον-προγραμματισμό-υπολογιστών",
@@ -1285,7 +1395,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Introduction to Computer Programming",
+    "titleEnSource": "translation"
   },
   {
     "id": "aueb:εκπόνηση-εργασίας-0",
@@ -1308,7 +1420,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Field Study Project",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:επιχειρησιακή-αναλυτική-και-τεχνολογίες-λήψης-αποφάσεων",
@@ -1331,7 +1445,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Decision Support Systems",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:θέματα-επιχειρησιακής-στρατηγικής",
@@ -1354,7 +1470,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Special Topics in Strategy",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:θεωρία-παιγνίων-και-αβεβαιότητας",
@@ -1377,7 +1495,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Game Theory and Uncertainty",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:μάρκετινγκ-αγροτικών-προϊόντων-και-τροφίμων",
@@ -1400,7 +1520,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Marketing of Agricultural Products and Food",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:μάρκετινγκ-λιανικού-και-χονδρικού-εμπορίου",
@@ -1423,7 +1545,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Retail and Wholesale Marketing",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:πρακτική-άσκηση-0",
@@ -1446,7 +1570,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Internship",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:σχεδιασμός-δημιουργικού-και-διαφημιστικών-μηνυμάτων",
@@ -1469,7 +1595,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Creative Design and Advertising Media",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:χρηματοδοτική-διοίκηση-ιι-ειδικά-θέματα-χρηματοδοτικής-διοίκησης",
@@ -1492,7 +1620,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Financial Management II",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:ψηφιακό-εκπαιδευτικό-υλικό",
@@ -1515,7 +1645,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Digital Educational Material",
+    "titleEnSource": "translation"
   },
   {
     "id": "aueb:επιχειρηματικότητα",
@@ -1538,7 +1670,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Entrepreneurship",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:ψηφιακό-εμπόριο",
@@ -1565,7 +1699,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Electronic Commerce and Internet Applications",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:ηγεσία-και-ανάπτυξη-προσωπικών-δεξιοτήτων",
@@ -1588,7 +1724,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Leadership and Personal Skills Development",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:θετική-οργανωσιακή-παιδεία",
@@ -1611,7 +1749,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Positive Organizational Scholarship",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:ποσοτικά-μοντέλα-μάρκετινγκ",
@@ -1634,7 +1774,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Quantitative Marketing Models",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:σχεδιασμός-και-ανάλυση-προωθητικών-ενεργειών",
@@ -1657,7 +1799,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Designing and Analyzing Retail Sales Promotions",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:πολυκαναλικό-μάρκετινγκ-και-εμπειρία-πελάτη",
@@ -1680,7 +1824,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Digital Content & Omni-channel Marketing",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:αγορές-χρήματος-και-κεφαλαίου",
@@ -1703,7 +1849,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Money and Capital Markets",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:ανάλυση-και-μοντελοποίηση-διαδικασιών-και-συστημάτων",
@@ -1726,7 +1874,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Business Processes Analysis & Modelling",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:απασχολησιμότητα-στην-ψηφιακή-εποχή",
@@ -1749,7 +1899,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Employability in the Digital Age",
+    "titleEnSource": "translation"
   },
   {
     "id": "aueb:διαπραγματεύσεις",
@@ -1772,7 +1924,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Negotiations",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:διαχείριση-ψηφιακού-περιεχομένου-και-επικοινωνίας-ανθρώπου-υπολογιστή",
@@ -1795,7 +1949,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Digital Content Management and Human-Computer Interaction",
+    "titleEnSource": "translation"
   },
   {
     "id": "aueb:διεθνής-οικονομική",
@@ -1818,7 +1974,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "International Economics",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:διοίκηση-παραγωγής-και-υπηρεσιών",
@@ -1841,7 +1999,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Production & Operations Management",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:διοίκηση-σχέσεων-πελατών-crm",
@@ -1864,7 +2024,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Customer Relationship Management (CRM)",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:ειδικά-θέματα-ανάπτυξης-ψηφιακών-προϊόντων-και-υπηρεσιών",
@@ -1887,7 +2049,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Special Topics in Digital Product and Service Development",
+    "titleEnSource": "translation"
   },
   {
     "id": "aueb:εκπόνηση-εργασίας",
@@ -1910,7 +2074,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Field Study Project",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:εμπορικό-και-εταιρικό-δίκαιο",
@@ -1933,7 +2099,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Business Law",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:ευρωπαϊκό-δίκαιο",
@@ -1956,7 +2124,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "European Law",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:μάρκετινγκ-κοινωνικών-επιχειρήσεων-και-μη-κερδοσκοπικών-οργανισμών",
@@ -1979,7 +2149,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Marketing of Social Enterprises and Non-Profit Organizations",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:ξένη-γλώσσα-vi",
@@ -2002,7 +2174,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Foreign Language VI",
+    "titleEnSource": "translation"
   },
   {
     "id": "aueb:οικονομική-του-περιβάλλοντος-και-των-φυσικών-πόρων",
@@ -2025,7 +2199,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Environmental and Natural Resource Economics",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:πρακτική-άσκηση-1",
@@ -2048,7 +2224,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Internship",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:προγραμματισμός-ι",
@@ -2071,7 +2249,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Programming I",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:προγραμματισμός-υπολογιστών-με-java",
@@ -2094,7 +2274,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Computer Programming with Java",
+    "titleEnSource": "translation"
   },
   {
     "id": "aueb:σχεδιασμός-και-ανάπτυξη-προϊόντων",
@@ -2117,7 +2299,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Product Design & Development",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:τουριστικό-μάρκετινγκ",
@@ -2140,7 +2324,9 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Tourism Marketing",
+    "titleEnSource": "official"
   },
   {
     "id": "aueb:υπολογιστικά-συστήματα-και-σύγχρονες-τεχνολογικές-τάσεις",
@@ -2163,6 +2349,8 @@
     "syllabusUrl": null,
     "catalogStatus": "official_listing_unverified",
     "available2026_2027": true,
-    "selected": false
+    "selected": false,
+    "titleEn": "Computer Systems and Current Technology Trends",
+    "titleEnSource": "translation"
   }
 ]

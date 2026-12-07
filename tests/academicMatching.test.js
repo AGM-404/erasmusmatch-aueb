@@ -193,3 +193,58 @@ test('verified interests add only a fixed 20 percent to supported course compati
   assert.equal(recommendation.combinedScore, 80)
   assert.ok(recommendation.reasons.some((reason) => reason.includes('80% course compatibility')))
 })
+
+test('a Greek AUEB course matches an English host course through its official English title', () => {
+  const auebCourse = {
+    id: 'aueb:logistics',
+    title: 'Δίκτυα Διανομής και Logistics',
+    titleEn: 'Distribution Channels & Logistics',
+    description: 'Το μάθημα εξετάζει τα κανάλια διανομής και την εφοδιαστική αλυσίδα.',
+    selected: true,
+  }
+  const hostCourse = {
+    ...verifiedHostCourse,
+    id: 'host:logistics',
+    title: 'Logistics and Supply Chain Management',
+    description: 'Inventory, transport and warehouse decisions in supply chains.',
+    learningOutcomes: null,
+  }
+  const result = calculateAcademicMatch({
+    auebCourses: [auebCourse],
+    hostCourses: [hostCourse],
+    semester: 'winter',
+    studentLanguages,
+    partner: verifiedPartner,
+  })
+
+  assert.equal(result.potentialPairs.length, 1)
+  assert.equal(result.potentialPairs[0].status, 'unverified_potential')
+  assert.ok(result.potentialPairs[0].missingEvidence.some((item) => item.includes('different languages')))
+  assert.equal(result.strongPairs.length, 0)
+})
+
+test('across languages, stray shared words in descriptions or broad title words are not a match', () => {
+  const auebCourse = {
+    id: 'aueb:communication',
+    title: 'Εισαγωγή στην Επικοινωνία',
+    titleEn: 'Introduction to Business Communication',
+    description: 'Παρουσιάσεις με PowerPoint και Word, επικοινωνία στην επιχείρηση.',
+    selected: true,
+  }
+  const hostCourse = {
+    ...verifiedHostCourse,
+    id: 'host:cs',
+    title: 'Computer Science for Business',
+    description: 'Word, PowerPoint and Excel for office work.',
+    learningOutcomes: null,
+  }
+  const result = calculateAcademicMatch({
+    auebCourses: [auebCourse],
+    hostCourses: [hostCourse],
+    semester: 'winter',
+    studentLanguages,
+    partner: verifiedPartner,
+  })
+
+  assert.equal(result.potentialPairs.length, 0)
+})

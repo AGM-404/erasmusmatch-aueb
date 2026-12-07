@@ -29,6 +29,7 @@ export function getAuebCoursesForSemester(courses, semester, query = '') {
     const matchesSemester = semesters.includes(Number(semester))
     const searchableText = [
       course.title,
+      course.titleEn ?? '',
       ...course.categories.map((category) => category.label),
     ].join(' ').toLocaleLowerCase()
     return matchesSemester && (!normalizedQuery || searchableText.includes(normalizedQuery))

@@ -32,17 +32,67 @@ const topicAliases = new Map([
   ['δικτυα', 'network'],
   ['network', 'network'],
   ['networks', 'network'],
+  ['behavior', 'behaviour'],
+  ['behavioral', 'behavioural'],
+  ['organizational', 'organisational'],
+  ['advertisement', 'advertising'],
+  ['logistic', 'logistics'],
+  ['entrepreneurial', 'entrepreneurship'],
+  ['entrepreneur', 'entrepreneurship'],
+  ['entrepreneurs', 'entrepreneurship'],
+  ['innovations', 'innovation'],
+  ['analytic', 'analytics'],
 ])
+
+// Words that appear in many course titles and descriptions without saying what the
+// course is about. They never count as evidence on their own.
+const genericTerms = new Set([
+  'international', 'advanced', 'topics', 'special', 'basic', 'intermediate', 'part',
+  'language', 'english', 'french', 'german', 'theory', 'theories', 'methods', 'analysis',
+  'systems', 'applications', 'development', 'models', 'general', 'current', 'modern',
+  'field', 'applied', 'iii', 'social', 'new', 'own', 'paid', 'choice', 'firm', 'firms',
+  'tree', 'content', 'students', 'student', 'understand', 'understanding', 'knowledge',
+  'able', 'use', 'using', 'different', 'main', 'key', 'concepts', 'concept', 'skills',
+  'tools', 'apply', 'learn', 'learning', 'will', 'level', 'issues', 'role', 'also', 'well',
+  'various', 'related', 'including', 'their', 'they', 'which', 'these', 'what', 'how',
+  'such', 'both', 'other', 'within', 'between', 'based', 'through', 'used', 'first',
+  'second', 'class', 'can', 'are', 'its', 'has', 'have', 'more', 'most', 'class', 'case',
+  'cases', 'practice', 'practical', 'aim', 'aims', 'objective', 'objectives', 'outcomes',
+  'part', 'final', 'course', 'module', 'lecture', 'lectures', 'exam', 'semester', 'year',
+  'perspective', 'perspectives', 'making', 'why', 'empirical', 'critical', 'method',
+  'manager', 'managers', 'university', 'human', 'research', 'problem', 'problems',
+  'context', 'approach', 'approaches', 'important', 'introduce', 'introduces', 'overview',
+  'focus', 'focuses', 'discuss', 'discussed', 'examine', 'explain', 'describe', 'identify',
+  'evaluate', 'assess', 'provide', 'provides', 'make', 'work', 'working', 'team', 'teams',
+  'world', 'real', 'life', 'way', 'ways', 'time', 'number', 'specific', 'general',
+])
+
 
 const broadTopics = new Set([
   'business',
-  'computing',
   'data',
   'economics',
   'management',
   'marketing',
   'network',
   'psychology',
+  // Broad field words: they only count when course content backs them up.
+  'research',
+  'policy',
+  'european',
+  'public',
+  'administration',
+  'finance',
+  'digital',
+  'design',
+  'communication',
+  'strategy',
+  'organisational',
+  'operations',
+  'corporate',
+  'relations',
+  'economic',
+  'financial',
 ])
 
 function searchableTerms(value) {
@@ -68,6 +118,19 @@ function courseContent(course) {
 
 function overlap(left, right) {
   return [...left].filter((term) => right.has(term))
+}
+
+const greekLetters = /[\u0370-\u03FF\u1F00-\u1FFF]/
+
+function contentLanguagesDiffer(auebCourse, hostCourse) {
+  const auebText = courseContent(auebCourse)
+  const hostText = courseContent(hostCourse)
+  if (!auebText || !hostText) return true
+  return greekLetters.test(auebText) !== greekLetters.test(hostText)
+}
+
+function auebTitleText(course) {
+  return [course.title, course.titleEn].filter(Boolean).join(' ')
 }
 
 function isHttpsUrl(value) {
@@ -168,21 +231,33 @@ export function calculateAcademicMatch({
       }
     }
 
-    const auebTopics = searchableTerms(auebCourse.title)
+    const auebTopics = searchableTerms(auebTitleText(auebCourse))
     const auebContent = searchableTerms(courseContent(auebCourse))
     let hasStrongMatch = false
     for (const hostCourse of hostCourses) {
       const sharedTitleTopics = overlap(auebTopics, searchableTerms(hostCourse.title))
       const sharedContentTopics = overlap(auebContent, searchableTerms(courseContent(hostCourse)))
-      const specificTitleTopics = sharedTitleTopics.filter((topic) => !broadTopics.has(topic))
-      const meaningfulContentTopics = sharedContentTopics.filter((topic) => !broadTopics.has(topic))
-      const independentContentTopics = sharedContentTopics.filter((topic) =>
-        !sharedTitleTopics.includes(topic),
+      const specificTitleTopics = sharedTitleTopics.filter((topic) =>
+        !broadTopics.has(topic) && !genericTerms.has(topic),
       )
-      const supportingContent = sharedTitleTopics.length > 0
-        ? meaningfulContentTopics.length > 0 || independentContentTopics.length > 0
-        : meaningfulContentTopics.length > 0
-      if (!supportingContent) continue
+      const meaningfulContentTopics = sharedContentTopics.filter((topic) =>
+        !broadTopics.has(topic) && !genericTerms.has(topic),
+      )
+      const independentContentTopics = sharedContentTopics.filter((topic) =>
+        !sharedTitleTopics.includes(topic) && !genericTerms.has(topic),
+      )
+      // When both descriptions are in the same language they must agree. When they
+      // are not (Greek AUEB text vs an English host catalogue), the content cannot be
+      // compared, so a specific topic in both titles is enough for a possible match.
+      const contentComparable = !contentLanguagesDiffer(auebCourse, hostCourse)
+      // Stray English words inside Greek descriptions are not evidence, so content
+      // only counts when both descriptions are in the same language.
+      const isCandidate = contentComparable
+        ? (sharedTitleTopics.length > 0 &&
+            (meaningfulContentTopics.length > 0 || independentContentTopics.length > 0)) ||
+          meaningfulContentTopics.length >= 2
+        : specificTitleTopics.length > 0
+      if (!isCandidate) continue
       const sharedTopics = [...new Set([...sharedTitleTopics, ...sharedContentTopics])]
       const pairMissing = []
       if (sharedTitleTopics.length === 0) {
@@ -196,7 +271,9 @@ export function calculateAcademicMatch({
       if (!courseContent(hostCourse)) {
         pairMissing.push('host descriptions, syllabus text or learning outcomes')
       }
-      if (meaningfulContentTopics.length < 3) {
+      if (!contentComparable) {
+        pairMissing.push('a content comparison (the course descriptions are in different languages or missing)')
+      } else if (meaningfulContentTopics.length < 3) {
         pairMissing.push('meaningful overlap in descriptions, syllabi or learning outcomes')
       }
       if (!auebEvidence.verified) pairMissing.push(...auebEvidence.missing)
@@ -212,6 +289,7 @@ export function calculateAcademicMatch({
       const pair = {
         auebCourseId: auebCourse.id,
         auebTitle: auebCourse.title,
+        auebTitleEn: auebCourse.titleEn ?? null,
         auebCourseCode: auebCourse.courseCode,
         auebUrl: auebCourse.officialUrl,
         hostCourseId: hostCourse.id,

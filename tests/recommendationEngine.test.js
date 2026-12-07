@@ -359,7 +359,7 @@ test('five official AUEB courses produce only topical Comenius candidates requir
 
   assert.equal(recommendations.selectedCourses.length, 5)
   assert.equal(recommendations.recommendedPairs.length, 0)
-  assert.equal(recommendations.potentialPairs.length, 2)
+  assert.equal(recommendations.potentialPairs.length, 1)
   assert.equal(recommendations.academicMatch.score, null)
   assert.deepEqual(
     calculatePotentialMatchCoverage(recommendations.selectedCourses, recommendations.potentialPairs),
@@ -372,14 +372,11 @@ test('five official AUEB courses produce only topical Comenius candidates requir
       status,
     })),
     [
+      // A single shared description word ("database") is no longer enough on its
+      // own, so "Data management" is not a candidate.
       {
         auebCourseCode: '5231',
         hostTitle: 'Computer Science (EN)',
-        status: 'unverified_potential',
-      },
-      {
-        auebCourseCode: '5231',
-        hostTitle: 'Data management',
         status: 'unverified_potential',
       },
     ],
