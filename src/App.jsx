@@ -5,6 +5,7 @@ import {
   Bookmark,
   Check,
   ClipboardCopy,
+  Columns3,
   Compass,
   GraduationCap,
   Heart,
@@ -53,11 +54,11 @@ import {
 } from './utils/academicInterests.js'
 import {
   auebSelectionStorageKey,
+  getProfileFieldErrors,
   readSavedProfile,
   saveProfile as persistProfile,
 } from './utils/profilePersistence.js'
 import {
-  calculatePotentialMatchCoverage,
   generateRecommendations,
   getPartnerCourseRecommendations,
 } from './utils/recommendationEngine.js'
@@ -439,9 +440,9 @@ function App() {
     }
   }, [profile.courses, storedAuebSelection.error])
 
-  function saveCurrentProfile() {
+  function saveCurrentProfile(profileToSave = profile) {
     try {
-      const result = persistProfile(window.localStorage, profile)
+      const result = persistProfile(window.localStorage, profileToSave)
       setProfilePersistenceError(result.error)
       return result
     } catch (error) {
@@ -606,6 +607,23 @@ function App() {
               <div className="welcome-stamp"><GlobeMark /><span>YOUR<br />WORLD<br /><strong>AWAITS</strong></span></div>
             </div>
 
+            <ol className="journey-steps" aria-label="How ErasmusMatch works">
+              <li>
+                <span className="journey-step-number">1</span>
+                <div><strong>Choose your courses</strong><p>Pick the AUEB courses you want to take abroad.</p></div>
+                <button type="button" className="text-button" onClick={() => changeTab('profile')}>Go to Profile <ArrowRight size={14} /></button>
+              </li>
+              <li>
+                <span className="journey-step-number">2</span>
+                <div><strong>See your matches</strong><p>Find which partner universities offer similar courses.</p></div>
+                <button type="button" className="text-button" onClick={() => changeTab('matches')}>Go to Matches <ArrowRight size={14} /></button>
+              </li>
+              <li>
+                <span className="journey-step-number">3</span>
+                <div><strong>Prepare your Learning Agreement</strong><p>Draft an email to your Erasmus coordinator from Matches.</p></div>
+              </li>
+            </ol>
+
             <div className="search-wrap">
               <Search size={20} />
               <input
@@ -714,6 +732,7 @@ function ProfileScreen({ profile, setProfile, onSaveProfile, persistenceError })
   const [language, setLanguage] = useState(languageOptions[0])
   const [languageLevel, setLanguageLevel] = useState('B2')
   const [saveNotice, setSaveNotice] = useState('')
+  const [fieldErrors, setFieldErrors] = useState({})
   const selectedAuebCourses = profile.courses.filter((course) => course.selected)
   const visibleAuebCourses = getAuebCoursesForSemester(
     profile.courses,
@@ -730,9 +749,27 @@ function ProfileScreen({ profile, setProfile, onSaveProfile, persistenceError })
     }))
   }
 
+  function updateField(field, value) {
+    setProfile((current) => ({ ...current, [field]: value }))
+    if (fieldErrors[field]) setFieldErrors((current) => ({ ...current, [field]: undefined }))
+  }
+
   function handleSaveProfile() {
     setSaveNotice('')
-    const result = onSaveProfile()
+    // The language shown in the picker counts even if "Add language" was not pressed.
+    const profileToSave = profile.languages.length === 0
+      ? { ...profile, languages: [{ language, level: languageLevel }] }
+      : profile
+    const errors = getProfileFieldErrors(profileToSave)
+    setFieldErrors(errors)
+    const firstInvalidField = Object.keys(errors)[0]
+    if (firstInvalidField) {
+      setSaveNotice('Please fix the highlighted fields above.')
+      document.getElementById(`profile-${firstInvalidField}`)?.focus()
+      return
+    }
+    if (profileToSave !== profile) setProfile(profileToSave)
+    const result = onSaveProfile(profileToSave)
     if (result.success) setSaveNotice('Profile saved successfully!')
     else setSaveNotice(result.error)
   }
@@ -749,21 +786,24 @@ function ProfileScreen({ profile, setProfile, onSaveProfile, persistenceError })
           <div><h2>Student and coordinator details</h2><p>The coordinator address must be provided by you or your department. The app does not guess an official recipient.</p></div>
         </div>
         <div className="student-details-grid">
-          <label className="profile-select-field">
+          <label className={`profile-select-field${fieldErrors.name ? ' has-error' : ''}`}>
             <span>Full name</span>
-            <input value={profile.name} onChange={(event) => setProfile((current) => ({ ...current, name: event.target.value }))} autoComplete="name" />
+            <input id="profile-name" value={profile.name} onChange={(event) => updateField('name', event.target.value)} autoComplete="name" aria-invalid={Boolean(fieldErrors.name)} aria-describedby={fieldErrors.name ? 'profile-name-error' : undefined} />
+            {fieldErrors.name && <small className="field-error" id="profile-name-error">{fieldErrors.name}</small>}
           </label>
-          <label className="profile-select-field">
+          <label className={`profile-select-field${fieldErrors.email ? ' has-error' : ''}`}>
             <span>Student email</span>
-            <input type="email" value={profile.email} onChange={(event) => setProfile((current) => ({ ...current, email: event.target.value }))} autoComplete="email" />
+            <input id="profile-email" type="email" value={profile.email} onChange={(event) => updateField('email', event.target.value)} autoComplete="email" aria-invalid={Boolean(fieldErrors.email)} aria-describedby={fieldErrors.email ? 'profile-email-error' : undefined} />
+            {fieldErrors.email && <small className="field-error" id="profile-email-error">{fieldErrors.email}</small>}
           </label>
           <label className="profile-select-field">
             <span>Student number (optional)</span>
             <input value={profile.studentNumber} onChange={(event) => setProfile((current) => ({ ...current, studentNumber: event.target.value }))} />
           </label>
-          <label className="profile-select-field">
+          <label className={`profile-select-field${fieldErrors.department ? ' has-error' : ''}`}>
             <span>Department</span>
-            <input value={profile.department} onChange={(event) => setProfile((current) => ({ ...current, department: event.target.value }))} />
+            <input id="profile-department" value={profile.department} onChange={(event) => updateField('department', event.target.value)} aria-invalid={Boolean(fieldErrors.department)} aria-describedby={fieldErrors.department ? 'profile-department-error' : undefined} />
+            {fieldErrors.department && <small className="field-error" id="profile-department-error">{fieldErrors.department}</small>}
           </label>
           <label className="profile-select-field coordinator-email-field">
             <span>Coordinator email · required for request</span>
@@ -941,7 +981,7 @@ function ProfileScreen({ profile, setProfile, onSaveProfile, persistenceError })
               </li>
             ))}
           </ul>
-        ) : <p className="profile-empty-hint">Add the languages you can study in.</p>}
+        ) : <p className="profile-empty-hint">Pick a language and press <strong>Add language</strong>. If you save without adding one, the language shown above is saved.</p>}
       </div>
 
       <div className="sample-notice profile-data-notice">
@@ -1199,11 +1239,11 @@ function ApprovalPanel({
     }
     const mailto = createMailtoLink(activeDraft.to, activeDraft.subject, draftBody)
     if (mailto.requiresCopyFallback) {
-      setCopyNotice('Το προσχέδιο είναι πολύ μεγάλο για mailto. Χρησιμοποιήστε την αντιγραφή και επικολλήστε το σε νέο email.')
+      setCopyNotice('The draft is too long to open in your email app. Use Copy and paste it into a new email.')
       return
     }
     window.location.href = mailto.href
-    setCopyNotice('Άνοιξε αίτημα email. Η κατάσταση παραμένει Draft μέχρι να την ενημερώσετε εσείς.')
+    setCopyNotice('Your email app was opened. The status stays Draft until you update it.')
   }
 
   async function copyDraft() {
@@ -1211,10 +1251,10 @@ function ApprovalPanel({
       const recipientLine = activeDraft.to ? `To: ${activeDraft.to}\n` : ''
       await navigator.clipboard.writeText(`${recipientLine}Subject: ${activeDraft.subject}\n\n${draftBody}`)
       setCopyNotice(activeDraft.to
-        ? 'Το κείμενο αντιγράφηκε. Επικολλήστε το σε νέο email προς τον συντονιστή.'
-        : 'Το κείμενο αντιγράφηκε. Προσθέστε τη διεύθυνση του συντονιστή που θα βρείτε από επίσημη πηγή.')
+        ? 'Text copied. Paste it into a new email to your coordinator.'
+        : 'Text copied. Add the coordinator address from an official AUEB source.')
     } catch (copyError) {
-      setCopyNotice(`Δεν ήταν δυνατή η αντιγραφή: ${copyError.message}`)
+      setCopyNotice(`Could not copy the text: ${copyError.message}`)
     }
   }
 
@@ -1520,6 +1560,52 @@ function RecommendationMatchBar({
   )
 }
 
+function ComparisonTable({ recommendations, onRemove, onOpenPartner }) {
+  const rows = [
+    ['Location', ({ partner }) => `${getPartnerDisplayCity(partner.erasmusCode) ?? 'Not listed'}, ${partner.country}`],
+    ['Your courses with a possible match', ({ potentialMatchCoverage }) => potentialMatchCoverage.score === null
+      ? 'Choose courses first'
+      : `${potentialMatchCoverage.matchedCourseCount} of ${potentialMatchCoverage.selectedCourseCount} (${potentialMatchCoverage.score}%)`],
+    ['Possible host courses found', ({ academicMatch }) =>
+      String(academicMatch.potentialPairs.filter((pair) => pair.status === 'unverified_potential').length)],
+    ['Verified academic match', ({ academicMatch }) => academicMatch.score === null ? 'Not yet scoreable' : `${academicMatch.score}%`],
+    ['Interest alignment', ({ academicInterestAlignment }) =>
+      academicInterestAlignment.score === null ? 'Not enough data' : `${academicInterestAlignment.score}%`],
+    ['Study cycle', ({ partner }) => String(partner.studyCycle ?? 'Not listed')],
+    ['Erasmus code', ({ partner }) => partner.erasmusCode ?? 'Not listed'],
+  ]
+  return (
+    <section className="comparison-panel" aria-label="University comparison">
+      <h3><Columns3 size={18} /> Side-by-side comparison</h3>
+      <div className="comparison-scroll">
+        <table className="comparison-table">
+          <thead>
+            <tr>
+              <th scope="col"><span className="visually-hidden">Criterion</span></th>
+              {recommendations.map(({ partner }) => (
+                <th scope="col" key={partner.id}>
+                  <button type="button" className="text-button" onClick={() => onOpenPartner(partner)}>{partner.featuredDisplayName}</button>
+                  <button type="button" className="comparison-remove" onClick={() => onRemove(partner.id)} aria-label={`Remove ${partner.featuredDisplayName} from comparison`}>×</button>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([label, getValue]) => (
+              <tr key={label}>
+                <th scope="row">{label}</th>
+                {recommendations.map((recommendation) => (
+                  <td key={recommendation.partner.id}>{getValue(recommendation)}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )
+}
+
 function MatchesScreen({
   partners,
   allPartners,
@@ -1535,6 +1621,7 @@ function MatchesScreen({
   setAcademicInterestRatings,
 }) {
   const [resultsRequested, setResultsRequested] = useState(false)
+  const [compareIds, setCompareIds] = useState([])
   const selectedCourses = profile.courses.filter((course) => course.selected)
   const visibleCourseRecords = courseRecords.filter((course) =>
     partners.some((partner) => courseMatchesPartner(course, partner, allPartners)),
@@ -1585,6 +1672,14 @@ function MatchesScreen({
     ],
   )
   const ects = recommendations[0]?.validation
+  const topCandidateName = recommendations[0]?.partner.featuredDisplayName
+  const comparedRecommendations = recommendations.filter(({ partner }) => compareIds.includes(partner.id))
+
+  function toggleCompare(partnerId) {
+    setCompareIds((current) => current.includes(partnerId)
+      ? current.filter((id) => id !== partnerId)
+      : current.length >= 3 ? current : [...current, partnerId])
+  }
 
   return (
     <section className="matches-page">
@@ -1598,6 +1693,17 @@ function MatchesScreen({
         <Sparkles size={16} />
         <span><strong>Evidence-gated academic matching.</strong> A course fit requires verified course-topic and course-content evidence. Missing evidence is shown as unknown, never as a score.</span>
       </div>
+
+      {selectedCourses.length === 0 && (
+        <div className="start-here-callout" role="status">
+          <span className="start-here-icon"><UserRound size={20} /></span>
+          <div>
+            <strong>Start here: choose your AUEB courses</strong>
+            <p>Matches are calculated from the courses you want to take abroad. Add them in your Profile first, then come back to see which universities fit.</p>
+          </div>
+          <button type="button" className="primary-button" onClick={onEditProfile}>Choose courses <ArrowRight size={15} /></button>
+        </div>
+      )}
 
       <div className="planner-panel matches-profile-summary">
         <div className="planner-heading">
@@ -1654,7 +1760,9 @@ function MatchesScreen({
         <span className="selected-count">{recommendations.length} featured partnerships</span>
       </div>
 
-      {ects && (
+      {ects && selectedCourses.length > 0 && (
+        <>
+        <p className="ects-summary-caption">Verified ECTS for your top candidate, <strong>{topCandidateName}</strong>. Only courses confirmed in the host catalog are counted.</p>
         <div className="credit-summary ects-check-summary">
           <div className="credit-metric">
             <span>HOST UNIVERSITY · 30 ECTS TARGET</span>
@@ -1667,11 +1775,21 @@ function MatchesScreen({
             <i>{ects.aueb.message}</i>
           </div>
         </div>
+        </>
       )}
 
       <div className="academic-disclaimer">
-        <CircleHelp size={16} /><span><strong>Απαιτείται ακαδημαϊκή επιβεβαίωση.</strong> Imported course listings can provide course-level evidence, but catalog completeness, course access, recognition and student eligibility remain separate checks. Unknown or unverified credits are not counted.</span>
+        <CircleHelp size={16} /><span><strong>Academic confirmation required.</strong> Imported course listings can provide course-level evidence, but catalog completeness, course access, recognition and student eligibility remain separate checks. Unknown or unverified credits are not counted.</span>
       </div>
+
+      <p className="compare-hint"><Columns3 size={15} /> Tick <strong>Compare</strong> on up to 3 universities to see them side by side.</p>
+      {comparedRecommendations.length >= 2 && (
+        <ComparisonTable
+          recommendations={comparedRecommendations}
+          onRemove={toggleCompare}
+          onOpenPartner={onOpenPartner}
+        />
+      )}
 
       <div className="recommendation-list">
         {recommendations.map((recommendation, index) => {
@@ -1679,10 +1797,7 @@ function MatchesScreen({
           const city = getPartnerDisplayCity(partner.erasmusCode) ?? 'Location not listed'
           const cityImage = getPartnerCityImage(city)
           const courseSummary = summarizeCourseVerification(partner, visibleCourseRecords, allPartners)
-          const potentialMatchCoverage = calculatePotentialMatchCoverage(
-            selectedCourses,
-            recommendation.academicMatch.potentialPairs,
-          )
+          const potentialMatchCoverage = recommendation.potentialMatchCoverage
           const preliminaryCandidates = recommendation.academicMatch.potentialPairs.filter((pair) =>
             pair.status === 'unverified_potential',
           )
@@ -1699,6 +1814,15 @@ function MatchesScreen({
                       : courseSummary.label}
                   </span>
                 </div>
+                <label className="compare-toggle">
+                  <input
+                    type="checkbox"
+                    checked={compareIds.includes(partner.id)}
+                    disabled={!compareIds.includes(partner.id) && compareIds.length >= 3}
+                    onChange={() => toggleCompare(partner.id)}
+                  />
+                  Compare
+                </label>
                 <span className={`validation-badge ${recommendation.academicMatch.status === 'supported' ? 'potential_match' : recommendation.academicMatch.status === 'no_verified_fit' ? 'not_met' : 'cannot_confirm'}`}>
                   {recommendation.academicMatch.status === 'supported'
                     ? 'Potential course fit · pending academic approval'
@@ -1707,6 +1831,11 @@ function MatchesScreen({
                       : 'Insufficient academic evidence'}
                 </span>
               </div>
+              <p className={`match-headline${potentialMatchCoverage.matchedCourseCount > 0 ? ' has-matches' : ''}`}>
+                {potentialMatchCoverage.score === null
+                  ? 'Choose courses in your Profile to see how many could match here.'
+                  : `${potentialMatchCoverage.matchedCourseCount} of your ${potentialMatchCoverage.selectedCourseCount} courses ${potentialMatchCoverage.matchedCourseCount === 1 ? 'has' : 'have'} a possible match here`}
+              </p>
               <p className="recommendation-explanation">
                 Confirmed partnership · Erasmus code {partner.erasmusCode} · study cycle {partner.studyCycle}. This confirms the partnership record only, not student eligibility or course access.
                 {' '}{cityImage

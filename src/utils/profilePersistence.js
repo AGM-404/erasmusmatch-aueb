@@ -13,6 +13,17 @@ export function getProfileSaveValidationError(profile) {
   return ''
 }
 
+export function getProfileFieldErrors(profile) {
+  const errors = {}
+  if (!profile.name?.trim()) errors.name = 'Enter your full name.'
+  if (!profile.email?.trim()) errors.email = 'Enter your student email.'
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email.trim())) {
+    errors.email = 'Enter a valid email address, e.g. name@aueb.gr.'
+  }
+  if (!profile.department?.trim()) errors.department = 'Enter your department.'
+  return errors
+}
+
 export function readSavedProfile(storage, defaults) {
   try {
     const stored = storage.getItem(profileDetailsStorageKey)

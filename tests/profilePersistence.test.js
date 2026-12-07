@@ -101,3 +101,13 @@ test('failed storage writes throw so the interface cannot show a success state',
   }
   assert.throws(() => saveProfile(storage, profile), /Storage is unavailable/)
 })
+
+test('profile field errors point at each missing or invalid field', async () => {
+  const { getProfileFieldErrors } = await import('../src/utils/profilePersistence.js')
+  assert.deepEqual(getProfileFieldErrors({ name: ' ', email: 'not-an-email', department: '' }), {
+    name: 'Enter your full name.',
+    email: 'Enter a valid email address, e.g. name@aueb.gr.',
+    department: 'Enter your department.',
+  })
+  assert.deepEqual(getProfileFieldErrors({ name: 'Maria', email: 'maria@aueb.gr', department: 'Marketing' }), {})
+})

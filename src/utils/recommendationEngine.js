@@ -54,10 +54,16 @@ export function generateRecommendations({
             : `Weighted academic recommendation: 80% course compatibility (${academicMatch.score}%) + 20% academic interest alignment (${academicInterestAlignment.score}%).`,
       ]
 
+      const potentialMatchCoverage = calculatePotentialMatchCoverage(
+        outstandingCourses,
+        academicMatch.potentialPairs ?? [],
+      )
+
       return {
         partner,
         semester,
         academicMatch,
+        potentialMatchCoverage,
         academicInterestAlignment,
         combinedScore,
         validation,
@@ -73,14 +79,23 @@ export function generateRecommendations({
       }
     })
 
-  recommendations.sort((left, right) =>
-    (right.combinedScore ?? right.academicMatch.score ?? -1) -
-      (left.combinedScore ?? left.academicMatch.score ?? -1) ||
-    left.partner.university.localeCompare(right.partner.university) ||
-    String(left.partner.studyCycle).localeCompare(String(right.partner.studyCycle)),
-  )
+  recommendations.sort(compareRecommendations)
 
   return recommendations
+}
+
+export function compareRecommendations(left, right) {
+  return getEvidenceRankScore(right) - getEvidenceRankScore(left) ||
+    (right.potentialMatchCoverage?.score ?? -1) - (left.potentialMatchCoverage?.score ?? -1) ||
+    left.partner.university.localeCompare(right.partner.university) ||
+    String(left.partner.studyCycle).localeCompare(String(right.partner.studyCycle))
+}
+
+// Evidence-qualified scores rank first. A score of 0 or a missing score carries
+// no ranking signal, so those partners fall back to Potential Match Coverage.
+function getEvidenceRankScore(recommendation) {
+  const score = recommendation.combinedScore ?? recommendation.academicMatch.score
+  return Number.isFinite(score) && score > 0 ? score : -1
 }
 
 export function getPartnerCourseRecommendations({

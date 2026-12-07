@@ -12,6 +12,7 @@ import { hydrateAuebCourseSelections } from '../src/utils/auebCourseCatalog.js'
 import { parseCsv } from '../src/utils/parseCsv.js'
 import {
   calculatePotentialMatchCoverage,
+  compareRecommendations,
   generateRecommendations,
   getPartnerCourseRecommendations,
 } from '../src/utils/recommendationEngine.js'
@@ -54,6 +55,7 @@ test('academic recommendations use deterministic alphabetical tie-breakers', () 
     'partner',
     'semester',
     'academicMatch',
+    'potentialMatchCoverage',
     'academicInterestAlignment',
     'combinedScore',
     'validation',
@@ -80,7 +82,7 @@ test('only confirmed partner records are recommended and no course equivalencies
     minimumEcts: 30,
     remainingEcts: 30,
     status: 'requires_confirmation',
-    message: 'Απαιτείται ακαδημαϊκή επιβεβαίωση',
+    message: 'Academic confirmation required',
   })
   assert.equal(recommendations[0].academicMatch.score, null)
   assert.ok(recommendations[0].academicMatch.missingEvidence.some((item) =>
@@ -475,4 +477,53 @@ test('potential coverage excludes verified pairings and ignores unselected cours
     calculatePotentialMatchCoverage(selectedCourses, potentialPairs),
     { matchedCourseCount: 0, selectedCourseCount: 1, score: 0 },
   )
+})
+
+test('without evidence scores, partners are ranked by potential match coverage, not alphabetically', () => {
+  const featuredPartners = selectFeaturedPartners(erasmusPartners).map((partner) => ({
+    ...partner,
+    hostCourses: hostCourseRecords.filter((course) =>
+      course.erasmusCode === partner.erasmusCode &&
+      course.academicYear === partner.academicYear &&
+      course.semester === 'winter',
+    ),
+  }))
+  const selectedCourses = hydrateAuebCourseSelections(
+    auebCourseCatalog,
+    auebCourseCatalog.slice(0, 20).map((course) => course.id),
+  ).filter((course) => course.selected)
+  const recommendations = generateRecommendations({
+    partners: featuredPartners,
+    outstandingCourses: selectedCourses,
+    studentLanguages: [{ language: 'English', level: 'C1' }],
+    semester: 'winter',
+    rules: academicRules,
+  })
+  const coverage = recommendations.map(({ potentialMatchCoverage }) => potentialMatchCoverage.score ?? -1)
+
+  assert.ok(recommendations.every(({ academicMatch }) => !(academicMatch.score > 0)))
+  assert.ok(new Set(coverage).size > 1, 'fixture should produce different coverage values')
+  assert.deepEqual(coverage, [...coverage].sort((left, right) => right - left))
+})
+
+test('a zero academic score does not rank above a partner with higher potential coverage', () => {
+  const entry = (university, academicScore, coverageScore) => ({
+    partner: { university, studyCycle: '1' },
+    academicMatch: { score: academicScore },
+    combinedScore: null,
+    potentialMatchCoverage: { score: coverageScore },
+  })
+  const ranked = [
+    entry('Latvia University', 0, 0),
+    entry('Bratislava University', null, 20),
+    entry('Ghent University', null, 50),
+    entry('Vienna University', 40, 10),
+  ].sort(compareRecommendations)
+
+  assert.deepEqual(ranked.map(({ partner }) => partner.university), [
+    'Vienna University',
+    'Ghent University',
+    'Bratislava University',
+    'Latvia University',
+  ])
 })

@@ -50,7 +50,7 @@ test('unverified or missing ECTS never count toward either target', () => {
   assert.equal(result.host.status, 'requires_confirmation')
   assert.equal(result.aueb.ects, 0)
   assert.equal(result.aueb.status, 'requires_confirmation')
-  assert.equal(result.host.message, 'Απαιτείται ακαδημαϊκή επιβεβαίωση')
+  assert.equal(result.host.message, 'Academic confirmation required')
 })
 
 test('null ECTS values are unknown even when a record is marked verified', () => {

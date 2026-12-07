@@ -2527,10 +2527,9 @@ button {
 
 .aueb-semester-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
-  overflow-x: auto;
   padding: 2px 1px 5px;
-  scrollbar-width: thin;
 }
 
 .aueb-semester-tabs button {
@@ -3598,5 +3597,226 @@ button {
   .approval-modal-actions {
     grid-template-columns: auto auto minmax(180px, 1fr);
     align-items: end;
+  }
+}
+
+/* ---- V2: onboarding, matches clarity, comparison, profile errors ---- */
+
+.journey-steps {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.journey-steps li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 4px 10px;
+  align-items: start;
+  padding: 12px 14px;
+  border: 1px solid #e1e8f1;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.journey-steps strong {
+  display: block;
+  color: #18395f;
+  font-size: 13px;
+}
+
+.journey-steps p {
+  margin: 2px 0 0;
+  color: #63758d;
+  font-size: 11px;
+}
+
+.journey-steps .text-button {
+  grid-column: 2;
+  justify-self: start;
+  font-size: 11px;
+}
+
+.journey-step-number {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #2e6fbe;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.start-here-callout {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 10px 12px;
+  align-items: center;
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid #9bbce5;
+  border-radius: 14px;
+  background: #edf4fe;
+}
+
+.start-here-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #2e6fbe;
+  background: #fff;
+}
+
+.start-here-callout strong {
+  color: #18395f;
+  font-size: 14px;
+}
+
+.start-here-callout p {
+  margin: 3px 0 0;
+  color: #4b607b;
+  font-size: 12px;
+}
+
+.start-here-callout .primary-button {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.ects-summary-caption {
+  margin: 14px 0 6px;
+  color: #4b607b;
+  font-size: 12px;
+}
+
+.match-headline {
+  margin: 10px 0 4px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  color: #63758d;
+  background: #f3f6fa;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.match-headline.has-matches {
+  color: #1d5e3a;
+  background: #e8f6ee;
+}
+
+.compare-toggle {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #245c9e;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.compare-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 0;
+  color: #4b607b;
+  font-size: 12px;
+}
+
+.comparison-panel {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid #9bbce5;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(28, 48, 77, 0.06);
+}
+
+.comparison-panel h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: #18395f;
+  font-size: 15px;
+}
+
+.comparison-scroll {
+  overflow-x: auto;
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #edf1f6;
+  text-align: left;
+  vertical-align: top;
+}
+
+.comparison-table thead th {
+  min-width: 140px;
+  color: #18395f;
+  white-space: nowrap;
+}
+
+.comparison-table tbody th {
+  min-width: 150px;
+  color: #63758d;
+  font-weight: 600;
+}
+
+.comparison-table .text-button {
+  padding: 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.comparison-remove {
+  margin-left: 6px;
+  border: 0;
+  color: #8a99ad;
+  background: none;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.profile-select-field.has-error input {
+  border-color: #c95454;
+  background: #fff7f7;
+}
+
+.field-error {
+  display: block;
+  margin-top: 4px;
+  color: #a33d3d;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .journey-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .start-here-callout {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+  }
+
+  .start-here-callout .primary-button {
+    grid-column: auto;
   }
 }

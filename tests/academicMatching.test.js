@@ -158,6 +158,7 @@ test('recommendation explanations include academic course evidence only', () => 
     'partner',
     'semester',
     'academicMatch',
+    'potentialMatchCoverage',
     'academicInterestAlignment',
     'combinedScore',
     'validation',

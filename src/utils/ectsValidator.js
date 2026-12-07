@@ -44,7 +44,7 @@ function validateSide(courses, minimumEcts, catalogComplete, getId) {
       ? 'The target is reached by explicitly verified ECTS.'
       : status === 'not_met'
         ? 'Verified ECTS are below the target.'
-        : 'Απαιτείται ακαδημαϊκή επιβεβαίωση',
+        : 'Academic confirmation required',
   }
 }
 
