@@ -73,23 +73,11 @@ Team 3 called V1 serious work with real data, but found that students do not get
 
 ### Team 4: ΨΩΜΑΔΕΛΛΗΣ ΓΕΩΡΓΙΟΣ - ΑΛΕΞΑΝΔΡΟΣ
 
-To be completed after the interview.
-
-- **Who is it for?**
-- **What did you try first?**
-- **Where did you hesitate or get stuck?**
-- **What should be added?**
-- **What they liked:**
+--
 
 ### Team 5: ΖΟΡΜΠΑΣ ΙΩΑΝΝΗΣ
 
-To be completed after the interview.
-
-- **Who is it for?**
-- **What did you try first?**
-- **Where did you hesitate or get stuck?**
-- **What should be added?**
-- **What they liked:**
+--
 
 ### Changes made in V2 and why
 
